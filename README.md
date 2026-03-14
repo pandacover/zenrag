@@ -2,6 +2,8 @@
 
 A minimal RAG (Retrieval Augmented Generation) library for the [Vercel AI SDK](https://sdk.vercel.ai/). Semantic search over documents with SQLite or in-memory storage.
 
+[![npm](https://img.shields.io/npm/v/zenrag)](https://www.npmjs.com/package/zenrag)
+
 ## Features
 
 - **Chunking** — Configurable text chunking with overlap
@@ -13,20 +15,17 @@ A minimal RAG (Retrieval Augmented Generation) library for the [Vercel AI SDK](h
 ## Installation
 
 ```bash
-bun add zenrag
+bun add zenrag @openrouter/ai-sdk-provider
 ```
 
 ## Usage
 
 ```typescript
-import { embed } from "ai";
-import { createEmbeddingModel } from "@openrouter/ai-sdk-provider";
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { ZenRag } from "zenrag";
 
-const embeddingModel = createEmbeddingModel({
-  provider: "openrouter",
-  model: "openai/text-embedding-3-small",
-});
+const openrouter = createOpenRouter({ apiKey: process.env.OPENROUTER_API_KEY! });
+const embeddingModel = openrouter.textEmbeddingModel("openai/text-embedding-3-small");
 
 const rag = new ZenRag({
   embeddingModel,
@@ -35,7 +34,8 @@ const rag = new ZenRag({
 });
 
 await rag.addDocuments([
-  { id: "1", content: "Your document content here..." },
+  "Your document content here...",
+  "Another document...",
 ]);
 
 const docs = await rag.retrieve("search query");
